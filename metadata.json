@@ -1,0 +1,8 @@
+{
+  "name": "Small Point",
+  "description": "Aplicación de escritorio para Punto de Venta (POS) con control de inventario, turnos de caja, clientes, cupones y reportes avanzados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

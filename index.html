@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Small Point - POS</title>
+    <script>
+      // Función global para resetear la app desde la consola
+      window.RESETEAR_TODO = async function() {
+        console.log('%c🗑️ LIMPIEZA COMPLETA INICIADA...', 'color: red; font-size: 20px; font-weight: bold;');
+        
+        // 1. Limpiar localStorage
+        localStorage.clear();
+        console.log('%c✅ LocalStorage limpiado', 'color: green;');
+        
+        // 2. Limpiar sessionStorage
+        sessionStorage.clear();
+        console.log('%c✅ SessionStorage limpiado', 'color: green;');
+        
+        // 3. Limpiar IndexedDB
+        if (window.indexedDB) {
+          const dbs = await indexedDB.databases();
+          for (const db of dbs) {
+            if (db.name) indexedDB.deleteDatabase(db.name);
+          }
+          console.log('%c✅ IndexedDB limpiado', 'color: green;');
+        }
+        
+        // 4. Limpiar SQLite si está disponible
+        if (window.electron?.db?.resetAll) {
+          await window.electron.db.resetAll();
+          console.log('%c✅ SQLite limpiado', 'color: green;');
+        }
+        
+        console.log('%c🎉 ¡COMPLETADO! Recargando...', 'color: blue; font-size: 18px; font-weight: bold;');
+        setTimeout(() => location.reload(), 1000);
+      };
+      
+      console.log('%c💡 Tip: Escribe RESETEAR_TODO() en la consola para limpiar todos los datos', 'color: blue; font-size: 12px;');
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
